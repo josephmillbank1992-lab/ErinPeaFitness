@@ -1,1 +1,42 @@
-# ErinPeaFitness
+# Equilibrio Coaching by Erin
+
+Three-page Vite website: `/`, `/coaching/`, `/client-results/`.
+
+## Local development
+
+Run `npm ci`, then `npm run dev`. `npm run build` creates `dist/`.
+
+## Preview safeguards
+
+- Review work lives on `preview/equilibrio-coaching`; main is unchanged.
+- Vercel project: `equilibrio-coaching-preview`, team `joseph-millbanks-projects`.
+- Deploy through the API with `target: "staging"` (the Vercel API name for preview). Never omit the target: a first deployment can default to production.
+- No custom domain is configured. The project is deliberately not connected to Git auto-deployments.
+- Robots metadata, robots.txt and X-Robots-Tag block indexing. Remove them only for an approved launch.
+- `@vercel/analytics` is installed but inactive. Set `VITE_ANALYTICS_ENABLED=true` and enable Web Analytics in Vercel only at the approved launch. Update the privacy copy then.
+
+## Enquiries
+
+Uses the existing Website Mill FormSubmit AJAX workflow, addressed to `Equilibrio.byerin@gmail.com`. Required fields, a honeypot, consent, a 15-second timeout, explicit service-response validation and retained input on errors are implemented.
+
+**Delivery is not verified.** The deployed preview submission test timed out on 10 December 2026. The site displays a review notice and direct email/Instagram alternatives. Erin may need to activate FormSubmit from her inbox; confirm receipt of an end-to-end test before calling the form functional or removing the notice. A successful API response alone is not proof of inbox delivery.
+
+The consultation destination was found via Erin's Instagram Linktree and verified as the 30-minute Equilibrio client call: https://calendly.com/erinpalomba22/client-call. December 2026 showed no available dates during review. The site includes a call-request alternative.
+
+## Content and assets
+
+- The original brief and supplied Erin Photos.zip are the factual basis. Selected photos were resized, converted to WebP and stripped of source metadata. Original archive and working contact sheet stay outside the repository.
+- Photo cropping was reviewed on desktop and mobile. Comparison photos use contain rather than cover to preserve the full supplied comparison.
+- Client feedback quotes are exact excerpts from supplied images, without invented names, timeframes or outcomes. Confirm client permission for website use before launch.
+- The Move by Paige reference informed the concise, coach-led journey and enquiry emphasis. No reference-site assets, testimonials or pricing were copied.
+- Instagram visual post `DgA8Jhch-e8` confirmed neon yellow and muted gold. The original offer post `DgsGSu8FQ5I` was unavailable; the current profile and pinned content confirmed the Level Up programme, training/nutrition guidance, support, accountability and sustainable habits.
+- The December voucher promotion was omitted because it is short-lived and its full terms are unconfirmed.
+
+## Before launch
+
+1. Confirm exact package names, inclusions, current pricing and whether hybrid is a separate package or a coaching goal.
+2. Supply plan-only product details, price, delivery method, purchase terms and checkout URL. No purchase button or placeholder payment is present.
+3. Verify inbox delivery and FormSubmit activation with Erin.
+4. Confirm the consultation calendar's availability and client image/quote permissions.
+5. Approve privacy details, business identity, domain ownership and the final site.
+6. Keep production and domain publication gated on Joe's approval.
