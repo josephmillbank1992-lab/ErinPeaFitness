@@ -40,3 +40,12 @@ The consultation destination was found via Erin's Instagram Linktree and verifie
 4. Confirm the consultation calendar's availability and client image/quote permissions.
 5. Approve privacy details, business identity, domain ownership and the final site.
 6. Keep production and domain publication gated on Joe's approval.
+
+
+## Design revision — closer to Move by Paige
+
+The updated preview uses a warm photo-backed introduction with an opening two-step enquiry form, consistent sans-serif headings, rounded cards, a six-frame photo gallery, six client comparisons on the homepage carousel and Results page, and a full-image dialog. Yellow actions and muted gold sections retain Erin's identity.
+
+There are 15 distinct supplied photo/comparison assets displayed across the three pages, compared with five in the first preview. Four added client comparisons were cropped from supplied Instagram screenshots to remove surrounding app controls; faces already obscured in the source stay obscured. Comparison images use contain and can be enlarged. No names, timeframes, prices, scores or outcomes were added. Photographer marks on competition photos remain visible; studio proof images were excluded.
+
+The new opening enquiry uses the same FormSubmit workflow as the Coaching page. Goal selection, step navigation, required-field handling, carousels, image dialogs and mobile navigation were checked in-browser. Inbox delivery remains unverified; the preview notice remains.
