@@ -29,7 +29,7 @@ export function wireRedesign() {
   quick.addEventListener('enquiry:sent',()=>{setStep(1);quick.querySelector('.goal-error').textContent='Your enquiry has been submitted. If you don’t hear back, please email Erin directly.';});
   quick.querySelector('[data-back]').addEventListener('click',()=>setStep(1));
  }
- document.querySelectorAll('[data-carousel]').forEach((section,index)=>setupCarousel(section,index===0?4500:5800));
+ document.querySelectorAll('[data-carousel]').forEach((section,index)=>setupCarousel(section,index===0?32:26));
  if(document.querySelector('[data-lightbox]')){
   const dialog=document.createElement('dialog');dialog.className='image-dialog';dialog.setAttribute('aria-label','Client progress image');dialog.innerHTML='<button type="button" class="image-close" aria-label="Close full image">Close</button><img alt=""><p>Client progress comparison supplied by Erin.</p>';document.body.append(dialog);
   document.querySelectorAll('[data-lightbox]').forEach(b=>b.addEventListener('click',()=>{dialog.querySelector('img').src=b.dataset.lightbox;dialog.querySelector('img').alt=b.closest('article').querySelector('img').alt;dialog.showModal();}));

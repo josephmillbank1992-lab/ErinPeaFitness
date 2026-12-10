@@ -8,3 +8,5 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
 .carousel-playback{background:#e9f65055!important;min-width:65px}.carousel-controls{flex-wrap:wrap}.carousel-controls .carousel-playback:disabled{font-size:.68rem}
+
+.photo-track.is-continuous,.results-track.is-continuous{scroll-snap-type:none;scroll-behavior:auto;overflow-anchor:none}
