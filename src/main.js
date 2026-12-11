@@ -32,11 +32,17 @@ document.querySelectorAll('#enquiry-form,[data-enquiry]').forEach(enquiry => {
     submit.textContent = 'Sending…';
     status.textContent = '';
     try {
+      const fields = Object.fromEntries(new FormData(enquiry));
+      fields._replyto = fields.email;
       const response = await fetch('https://formsubmit.co/ajax/' + email, {
-        method: 'POST', headers: { Accept: 'application/json' },
-        signal: AbortSignal.timeout(15000), body: new FormData(enquiry),
+        method: 'POST', headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+        signal: AbortSignal.timeout(15000), body: JSON.stringify(fields),
       });
       const result = await response.json();
+      if (/needs? activation|activate (your|this) form/i.test(result.message || '')) {
+        status.textContent = 'The enquiry service is awaiting activation. Please email ' + email + ' directly. Your message is still here.';
+        return;
+      }
       if (!response.ok || !(result.success === true || result.success === 'true')) {
         throw new Error('Submission not confirmed');
       }

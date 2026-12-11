@@ -12,15 +12,15 @@ Run `npm ci`, then `npm run dev`. `npm run build` creates `dist/`.
 - Vercel project: `equilibrio-coaching-preview`, team `joseph-millbanks-projects`.
 - Deploy through the API with `target: "staging"` (the Vercel API name for preview). Never omit the target: a first deployment can default to production.
 - No custom domain is configured. Vercel is connected to `josephmillbank1992-lab/ErinPeaFitness`; pushes to `preview/equilibrio-coaching` automatically rebuild its preview.
-- The project Ignored Build Step permits only `VERCEL_ENV=preview`. Production builds are skipped until launch is approved. Node.js 24.x is configured in Vercel.
+- Joe authorised production deployments on 11 December 2026. The preview-only Ignored Build Step was removed and the dashboard verified as Automatic. Node.js 24.x is configured in Vercel. Main remains unchanged; enabling builds does not merge the preview branch or connect a custom domain.
 - Robots metadata, robots.txt and X-Robots-Tag block indexing. Remove them only for an approved launch.
 - `@vercel/analytics` is installed but inactive. Set `VITE_ANALYTICS_ENABLED=true` and enable Web Analytics in Vercel only at the approved launch. Update the privacy copy then.
 
 ## Enquiries
 
-Uses the existing Website Mill FormSubmit AJAX workflow, addressed to `Equilibrio.byerin@gmail.com`. Required fields, a honeypot, consent, a 15-second timeout, explicit service-response validation and retained input on errors are implemented.
+Uses the existing Website Mill FormSubmit AJAX workflow, addressed to `Equilibrio.byerin@gmail.com`. JSON requests include the enquirer's address as Reply-To. Required fields, a honeypot, consent, a 15-second timeout, explicit service-response validation and retained input on errors are implemented. Activation responses show a direct-email fallback without clearing the message or claiming success.
 
-**Delivery is not verified.** The deployed preview submission test timed out on 10 December 2026. The site displays a review notice and direct email/Instagram alternatives. Erin may need to activate FormSubmit from her inbox; confirm receipt of an end-to-end test before calling the form functional or removing the notice. A successful API response alone is not proof of inbox delivery.
+**Delivery is not verified.** On 11 December 2026 a labelled JSON test EQ-1112-A returned HTTP 200 with `success: "false"` and a message confirming the form needs activation and an activation email has been sent. Erin must click Activate Form in `Equilibrio.byerin@gmail.com` (check spam), then confirm receipt of a fresh end-to-end test. Joe's connected Gmail cannot verify Erin's inbox. The site retains the review notice and direct email/Instagram alternatives. A successful API response alone is not proof of inbox delivery.
 
 The consultation destination was found via Erin's Instagram Linktree and verified as the 30-minute Equilibrio client call: https://calendly.com/erinpalomba22/client-call. December 2026 showed no available dates during review. The site includes a call-request alternative.
 
