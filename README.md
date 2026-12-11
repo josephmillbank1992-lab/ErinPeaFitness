@@ -57,3 +57,14 @@ There are 15 distinct supplied photo/comparison assets displayed across the thre
 The new opening enquiry uses the same FormSubmit workflow as the Coaching page. Goal selection, step navigation, required-field handling, carousels, image dialogs and mobile navigation were checked in-browser. Inbox delivery remains unverified; the preview notice remains.
 
 Both homepage carousels glide continuously (photos 32 pixels/second; results 26 pixels/second) with a duplicated visual set for seamless wrapping. Duplicates are excluded from keyboard and screen-reader navigation, while their full-image buttons remain clickable. Playback pauses on hover, keyboard/touch interaction, open dialogs, hidden tabs and when offscreen. Play/Pause controls are available; reduced-motion preference disables automatic playback. Browser checks confirmed automatic advancement, hover pause and reduced-motion controls.
+
+## Erin's December 11 revision
+
+- Replaced the star character with the supplied gold monogram, cropped from Erin's new offer artwork. The header wordmark uses a rounded, self-hosted Fredoka font; the footer retains the supplied logo artwork. A standalone high-resolution logo would allow a sharper export later.
+- Bright yellow navigation, bolder headings and warm chocolate details follow Erin's updated direction. Coaching and event images fill their cards; client comparison images still preserve the full supplied comparison.
+- Level Up is explicitly Premium 1:1 Coaching, with weekly check-ins, weekly 1:1 calls available, app-based training/nutrition, monthly education, habit coaching and community support, sourced from the new Level Up graphic.
+- Plan-only copy now describes set 10-week plans with macro targets only. Strength to Strength (3/4 days), Hybrid on the go (4–5 days) and Hybrid Level Up (5-day split) are sourced from the new plan graphic. Pricing/checkout remains enquiry-only until supplied.
+- The gallery now connects photos to coaching: training support, check-ins, the app, strength technique and hybrid goals. Twelve comparison cards incorporate all nine newly supplied client comparison images; three replace lower-quality older screenshots.
+- Two short supplied client clips are optimised as MP4 with their original audio tracks retained. Controls, posters and preload=none prevent automatic audio/downloads. The training clip appears on Home; the comparison clip appears on Results. The long competition video and dated local-class promotion remain out of the page pending a specific edit/use.
+- Original new archive: 59 image files and seven video files. Working archive extraction and media review files remain outside the repository.
+- Preview and simulated production SEO tests pass; enquiry delivery remains unverified while the FormSubmit activation mismatch is investigated.

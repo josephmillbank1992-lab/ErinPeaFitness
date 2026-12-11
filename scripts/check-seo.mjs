@@ -47,6 +47,13 @@ export async function checkSeo(directory, indexable) {
       if (target.hash) assert.ok(nodes(documents.get(target.pathname), n => attr(n, 'id') === target.hash.slice(1)).length, `Internal anchor exists: ${href}`);
     }
     for (const form of find(n => n.tagName === 'form')) assert.equal(attr(form, 'method'), 'post', 'No form may send personal details in a GET URL');
+    for (const video of find(n => n.tagName === 'video')) {
+      assert.ok(video.attrs.some(a => a.name === 'controls'), 'Videos need accessible playback and sound controls');
+      assert.ok(!video.attrs.some(a => a.name === 'autoplay'), 'Video must not autoplay with sound');
+      assert.equal(attr(video, 'preload'), 'none', 'Video must not download before the visitor chooses to play');
+      await access(resolve(directory, '.' + attr(video, 'poster')));
+      for (const source of nodes(video, n => n.tagName === 'source')) await access(resolve(directory, '.' + attr(source, 'src')));
+    }
   }
   const robots = await readFile(resolve(directory, 'robots.txt'), 'utf8');
   assert.ok(!/Disallow:\s*\//i.test(robots));

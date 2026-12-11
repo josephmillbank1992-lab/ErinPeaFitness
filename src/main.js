@@ -1,6 +1,7 @@
 import { inject } from '@vercel/analytics';
 import '@fontsource-variable/dm-sans/wght.css';
 import '@fontsource-variable/manrope/wght.css';
+import '@fontsource-variable/fredoka/wght.css';
 import './style.css';
 import { renderPage } from './pages.js';
 import { wireRedesign } from './redesign.js';
