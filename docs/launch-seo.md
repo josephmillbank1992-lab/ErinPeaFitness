@@ -23,6 +23,19 @@ The earlier Bold Beauty chats, “SEO Fixes Deployed” and “Fix Google indexi
 
 The user selected `https://equilibriocoaching-byerin.co.uk` as the intended address. Ownership is not yet confirmed. No custom domain was connected during this SEO work.
 
+## Deployed preview verification
+
+Commit `e2acc73ea0cdb92a8fac52dc7eff70f52a9ad90c` automatically produced ready Vercel preview `dpl_FsY9XApnPhYkBLPZpykrnWdVGgWV`. [GitHub SEO checks completed successfully](https://github.com/josephmillbank1992-lab/ErinPeaFitness/actions/runs/48750999827).
+
+- HTTP checks: all three pages returned 200 with one H1 and complete content in the response, intended-domain canonicals and preview noindex metadata/header. Home contained about 20 KB of HTML; Coaching and Results about 12 KB each.
+- `/robots.txt` returned 200 with `Allow: /`; `/sitemap.xml` returned 200 with the three intended-domain URLs. A made-up route returned a genuine 404 with the custom missing-page content.
+- Browser checks at 390 × 844 and 1440 × 1000: page layouts remained within the viewport, mobile navigation worked, the plan enquiry link selected the correct interest, and the comparison viewer opened and closed with the full supplied image visible. No browser errors were recorded during these checks. No additional enquiry email test was sent while activation was pending.
+- Social card inspected at its actual 1200 × 630 dimensions. Real photo and text remain inside the frame.
+
+These are preview and local production-fixture results. They do not substitute for the actual custom-domain HTTP/Search Console checks below, and no Lighthouse or field Core Web Vitals score is claimed.
+
+## Release steps
+
 1. Verify Erin controls the domain/registrar. Inspect existing DNS and email records before editing; preserve mail/MX/TXT records. Confirm whether an old website needs URL redirects.
 2. Obtain final site/domain release approval and Erin's confirmation of image/quote permissions and privacy details. Complete the enquiry email activation and delivery test.
 3. Add the root domain and `www` in Vercel. Use the root HTTPS address as canonical and permanently redirect `www`. Confirm DNS, TLS and that Deployment Protection does not block the public custom domain. Keep previews protected.
