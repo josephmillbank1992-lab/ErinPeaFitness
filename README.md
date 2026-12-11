@@ -13,7 +13,8 @@ Run `npm ci`, then `npm run dev`. `npm run build` creates `dist/`.
 - Deploy through the API with `target: "staging"` (the Vercel API name for preview). Never omit the target: a first deployment can default to production.
 - No custom domain is configured. Vercel is connected to `josephmillbank1992-lab/ErinPeaFitness`; pushes to `preview/equilibrio-coaching` automatically rebuild its preview.
 - Joe authorised production deployments on 11 December 2026. The preview-only Ignored Build Step was removed and the dashboard verified as Automatic. Node.js 24.x is configured in Vercel. Main remains unchanged; enabling builds does not merge the preview branch or connect a custom domain.
-- Robots metadata, robots.txt and X-Robots-Tag block indexing. Remove them only for an approved launch.
+- Every build generates complete static HTML and checks its SEO. Previews use `noindex,follow`; Vercel automatically adds a preview noindex response header. There is no permanent project-wide noindex header to accidentally carry into production. Robots.txt allows crawlers to read the noindex instruction.
+- Intended canonical domain: `https://equilibriocoaching-byerin.co.uk`, reconfirmed by Joe on 11 December 2026; ownership remains unverified. Production builds stop with a clear error until `SITE_INDEXABLE=true` is explicitly configured for Production after domain verification and launch approval. If present, Vercel's production-domain environment value must match. A preview remains noindex even when that flag is inherited.
 - `@vercel/analytics` is installed but inactive. Set `VITE_ANALYTICS_ENABLED=true` and enable Web Analytics in Vercel only at the approved launch. Update the privacy copy then.
 
 ## Enquiries
@@ -40,7 +41,11 @@ The consultation destination was found via Erin's Instagram Linktree and verifie
 3. Verify inbox delivery and FormSubmit activation with Erin.
 4. Confirm the consultation calendar's availability and client image/quote permissions.
 5. Approve privacy details, business identity, domain ownership and the final site.
-6. Keep production and domain publication gated on Joe's approval.
+6. Follow `docs/launch-seo.md`, including the live-domain checks and Search Console verification. Enabling production builds alone does not approve a custom-domain release.
+
+## SEO verification
+
+`npm run build` renders all three pages into HTML and validates headings, unique metadata, canonical URLs, Open Graph/Twitter cards, JSON-LD, images, internal links/anchors, crawl files and 404 content. `npm run test:seo` exercises a local indexable production build and verifies the launch guards, without deploying it. Both run in GitHub Actions. `npm run audit:live` is reserved for the approved custom-domain release and checks actual HTTP responses, redirects, indexing headers, crawl files and missing-page status.
 
 
 ## Design revision — closer to Move by Paige
