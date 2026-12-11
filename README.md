@@ -11,7 +11,8 @@ Run `npm ci`, then `npm run dev`. `npm run build` creates `dist/`.
 - Review work lives on `preview/equilibrio-coaching`; main is unchanged.
 - Vercel project: `equilibrio-coaching-preview`, team `joseph-millbanks-projects`.
 - Deploy through the API with `target: "staging"` (the Vercel API name for preview). Never omit the target: a first deployment can default to production.
-- No custom domain is configured. The project is deliberately not connected to Git auto-deployments.
+- No custom domain is configured. Vercel is connected to `josephmillbank1992-lab/ErinPeaFitness`; pushes to `preview/equilibrio-coaching` automatically rebuild its preview.
+- The project Ignored Build Step permits only `VERCEL_ENV=preview`. Production builds are skipped until launch is approved. Node.js 24.x is configured in Vercel.
 - Robots metadata, robots.txt and X-Robots-Tag block indexing. Remove them only for an approved launch.
 - `@vercel/analytics` is installed but inactive. Set `VITE_ANALYTICS_ENABLED=true` and enable Web Analytics in Vercel only at the approved launch. Update the privacy copy then.
 
