@@ -56,7 +56,7 @@ There are 15 distinct supplied photo/comparison assets displayed across the thre
 
 The new opening enquiry uses the same FormSubmit workflow as the Coaching page. Goal selection, step navigation, required-field handling, carousels, image dialogs and mobile navigation were checked in-browser. Inbox delivery remains unverified; the preview notice remains.
 
-Both homepage carousels glide continuously (photos 32 pixels/second; results 26 pixels/second) with a duplicated visual set for seamless wrapping. Duplicates are excluded from keyboard and screen-reader navigation, while their full-image buttons remain clickable. Playback pauses on hover, keyboard/touch interaction, open dialogs, hidden tabs and when offscreen. Play/Pause controls are available; reduced-motion preference disables automatic playback. Browser checks confirmed automatic advancement, hover pause and reduced-motion controls.
+Both homepage carousels use fractional GPU transforms for continuous movement (photos 22 pixels/second; results 18 pixels/second). Pause converts the rail to native scrolling; Resume explicitly restarts it, including while the control remains hovered or focused. Arrows and horizontal dragging pause movement until Resume. Vertical wheel scrolling and hover do not silently stop it. Offscreen, hidden-page and open-dialog suspension is separate from the visitor's pause choice. Reduced-motion preference starts playback paused, with an explicit Resume available. Duplicated visual sets remain excluded from keyboard/screen-reader navigation.
 
 ## Erin's December 11 revision
 
@@ -68,3 +68,12 @@ Both homepage carousels glide continuously (photos 32 pixels/second; results 26 
 - Two short supplied client clips are optimised as MP4 with their original audio tracks retained. Controls, posters and preload=none prevent automatic audio/downloads. The training clip appears on Home; the comparison clip appears on Results. The long competition video and dated local-class promotion remain out of the page pending a specific edit/use.
 - Original new archive: 59 image files and seven video files. Working archive extraction and media review files remain outside the repository.
 - Preview and simulated production SEO tests pass; enquiry delivery remains unverified while the FormSubmit activation mismatch is investigated.
+
+
+## December 12 carousel and spacing correction
+
+The earlier control could display Play while a section-wide hover flag still prevented animation. Keyboard focus and vertical wheel input could also leave it paused. Those conflicting rules were removed. The new control labels are Pause/Resume with an explicit pressed state.
+
+Client carousel card widths now follow each supplied comparison's aspect ratio at a common image height. Results-page images use natural proportions in columns. Removed padded image mats, borders and repetitive progress headlines; retained full-image buttons. Client comparisons are not cropped to fill a mismatched frame.
+
+Verified on deployed preview commit 19772ed: movement advances, Pause holds exact position, Resume advances while the control is still hovered, Next pauses and advances, mobile drag changes the scroll position and Resume restarts, reduced-motion switches to paused, image widths follow card widths without overflow, and the full-image viewer opens/closes. Desktop 1440×1000 and mobile 390×844 were checked. Browser error log was empty. Build and simulated production SEO checks passed.
