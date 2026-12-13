@@ -11,3 +11,7 @@ Still required from Erin/Joe:
 - Additional photos of Erin coaching clients. Existing archive contains one such coaching photograph; reused at Coaching intro and existing gallery.
 
 Email remains Web3Forms; the latest confirmed test went to Joe, and Erin recipient verification is outstanding.
+
+Added new transformation as comparison 14 to Home and Results. Replaced the About Me red studio portrait with Erin's supplied personal comparison, preserving its full frame. Erin wants spoken process videos preserved with sound. Added an explicit user-initiated Play with sound control to the existing training clip; no autoplay. Four five-second promotional/FAQ graphics in the archive are digitally silent (FFmpeg mean and max volume -91 dB), so they cannot provide spoken explanations. The new process clips must be located/supplied before a spoken-process section can be completed. Other photo removals still need exact identification.
+
+Enrich & Evolve is now represented on Home and Coaching, linked to its enquiry option. Its name comes from Erin’s feedback; no package-specific duration, inclusions or prices have been inferred. The supplied plan-only artwork lists Strength to Strength, Hybrid on the go and Hybrid Level Up; the other offer artwork covers Level Up Premium.

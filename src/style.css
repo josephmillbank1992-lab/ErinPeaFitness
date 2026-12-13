@@ -84,3 +84,10 @@ h1,h2,h3{font-weight:700;letter-spacing:-.055em}p{color:#665548}.eyebrow{font-we
 .coaching-intro{display:grid;grid-template-columns:1.2fr .8fr;gap:6vw;align-items:center}.coaching-intro h1{font-size:clamp(2.7rem,5vw,5.4rem)}
 .coaching-intro-photo img{width:100%;height:auto;max-height:540px;object-fit:contain;border-radius:22px}
 @media(max-width:740px){.hero-backdrop:after{background:linear-gradient(90deg,#514c35ed 0%,#514c35d9 36%,#514c3533 100%),linear-gradient(0deg,#514c35 39%,transparent 78%)}.coaching-intro{grid-template-columns:1fr;gap:30px}.coaching-intro-photo{max-width:480px}.coaching-intro-photo img{max-height:none}}
+
+/* Erin supplied a full comparison for About Me; preserve both photographs. */
+.meet-story{height:auto;margin:0;width:100%;max-width:470px;justify-self:center}.meet-story img{height:auto;width:100%;object-fit:contain;object-position:center;border-radius:24px}.meet-story figcaption{font-size:.78rem;line-height:1.5;margin-top:14px;color:#665548}
+
+.enrich-evolve{background:#eee5d6;padding-top:60px;padding-bottom:60px;margin-bottom:70px}.enrich-evolve>div{max-width:800px}.enrich-evolve h2{font-size:clamp(2.5rem,4vw,4.5rem)}
+.sound-play{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--yellow);border-radius:10px;background:var(--yellow);color:var(--chocolate);padding:11px 20px;margin-top:16px;font-weight:650}.coaching-film .sound-status:empty{display:none}
+@media(min-width:1051px){.services{grid-template-columns:repeat(2,1fr)}}
