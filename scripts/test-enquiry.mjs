@@ -3,15 +3,15 @@ import assert from 'node:assert/strict';
 import { sendEnquiry, wireEnquiryForms, enquiryMailto } from '../src/enquiry.js';
 import { site } from '../src/site.js';
 
-const fields = { name: 'A visitor', email: 'visitor@example.com', message: 'Keep this enquiry intact', interest: 'A consultation call', consent: 'I agree', _honey: '' };
+const fields = { name: 'A visitor', email: 'visitor@example.com', message: 'Keep this enquiry intact', interest: 'A consultation call', consent: 'I agree', botcheck: false };
 class Data { constructor(form) { this.fields = form.fields || fields; } *[Symbol.iterator]() { yield* Object.entries(this.fields); } }
 
-test('reconnected transport has one fixed recipient, reply address and explicit form URL', async () => {
+test('reconnected transport has one fixed form key, reply address and explicit form URL', async () => {
   let sent;
-  const result = await sendEnquiry({ fields: { ...fields, _cc: 'attacker@example.com', _webhook: 'https://invalid.example' } }, async (url, options) => { sent = { url, fields: JSON.parse(options.body) }; return Response.json({ success: 'true' }); }, Data, 'https://review.example/coaching/?tracking=123#enquire');
-  assert.equal(result.ok, true); assert.equal(sent.url, 'https://formsubmit.co/ajax/' + site.email);
-  assert.equal(sent.fields._replyto, fields.email); assert.equal(sent.fields._url, 'https://review.example/coaching/');
-  assert.equal(sent.fields._cc, undefined); assert.equal(sent.fields._webhook, undefined);
+  const result = await sendEnquiry({ fields: { ...fields, access_key: 'attacker', ccemail: 'attacker@example.com', webhook: 'https://invalid.example' } }, async (url, options) => { sent = { url, fields: JSON.parse(options.body) }; return Response.json({ success: true }); }, Data, 'https://review.example/coaching/?tracking=123#enquire');
+  assert.equal(result.ok, true); assert.equal(sent.fields.access_key, site.enquiryKey); assert.equal(sent.url, 'https://api.web3forms.com/submit');
+  assert.equal(sent.fields.replyto, fields.email); assert.equal(sent.fields.source_url, 'https://review.example/coaching/');
+  assert.equal(sent.fields.ccemail, undefined); assert.equal(sent.fields.webhook, undefined);
 });
 
 test('server errors, false success, invalid JSON and timeouts never claim acceptance or automatically retry', async () => {
@@ -22,8 +22,8 @@ test('server errors, false success, invalid JSON and timeouts never claim accept
   }
 });
 
-test('activation is distinct and includes a traceable reference', async () => {
-  await assert.rejects(() => sendEnquiry({}, async () => Response.json({ success: 'false', message: 'This form needs Activation' }), Data, 'https://review.example/'), error => error.message === 'activation_required' && error.reference.startsWith('EQ-'));
+test('provider rejection includes a traceable reference', async () => {
+  await assert.rejects(() => sendEnquiry({}, async () => Response.json({ success: false, message: 'Invalid access key' }), Data, 'https://review.example/'), error => error.message === 'delivery_unconfirmed' && error.reference.startsWith('EQ-'));
 });
 
 test('fallback email draft preserves the enquiry and never changes recipient', () => {
@@ -33,7 +33,7 @@ test('fallback email draft preserves the enquiry and never changes recipient', (
 
 function fakeForm() {
   let listener; const direct = {}, status = { textContent: '', after(node) { this.direct = node; } }, button = { disabled: false, textContent: '' };
-  const form = { fields, elements: { _honey: { value: '' } }, querySelector: selector => selector.includes('status') ? status : button, hasAttribute: () => false, addEventListener: (_, fn) => { listener = fn; }, reset() { this.wasReset = true; } };
+  const form = { fields, elements: { botcheck: { checked: false } }, querySelector: selector => selector.includes('status') ? status : button, hasAttribute: () => false, addEventListener: (_, fn) => { listener = fn; }, reset() { this.wasReset = true; } };
   return { form, status, button, direct, submit: () => listener({ preventDefault() {} }), root: { querySelectorAll: () => [form], createElement: () => direct } };
 }
 

@@ -4,11 +4,11 @@ export async function sendEnquiry(form, fetchImpl = fetch, Data = FormData, sour
   const values = Object.fromEntries(new Data(form));
   const reference = 'EQ-' + crypto.randomUUID().slice(0, 8).toUpperCase();
   const source = new URL(sourceUrl); source.hash = ''; source.search = '';
-  const payload = { name: values.name, email: values.email, ...(values.goal ? { goal: values.goal } : {}), ...(values.interest ? { interest: values.interest } : {}), message: values.message || '', consent: values.consent, _honey: values._honey || '', _replyto: values.email, _subject: `Equilibrio Coaching website enquiry [${reference}]`, _template: 'table', _captcha: 'false', _url: source.href };
+  const payload = { access_key: site.enquiryKey, name: values.name, email: values.email, ...(values.goal ? { goal: values.goal } : {}), ...(values.interest ? { interest: values.interest } : {}), message: values.message || '', consent: values.consent, botcheck: Boolean(values.botcheck), replyto: values.email, subject: `Equilibrio Coaching website enquiry [${reference}]`, from_name: 'Equilibrio Coaching website', source_url: source.href, reference };
   try {
-    const response = await fetchImpl('https://formsubmit.co/ajax/' + site.email, { method: 'POST', headers: { Accept: 'application/json', 'Content-Type': 'application/json' }, body: JSON.stringify(payload), signal: AbortSignal.timeout(45000) });
+    const response = await fetchImpl('https://api.web3forms.com/submit', { method: 'POST', headers: { Accept: 'application/json', 'Content-Type': 'application/json' }, body: JSON.stringify(payload), signal: AbortSignal.timeout(20000) });
     const result = await response.json();
-    if (!response.ok || !(result.success === true || result.success === 'true')) throw new Error(/needs? activation|activate (your|this) form/i.test(result.message || '') ? 'activation_required' : 'delivery_unconfirmed');
+    if (!response.ok || result.success !== true) throw new Error('delivery_unconfirmed');
     return { ok: true, reference };
   } catch (error) { error.reference = reference; throw error; }
 }
@@ -30,7 +30,7 @@ export function wireEnquiryForms(root = document, transport = sendEnquiry, Data 
     status.after(direct);
     form.addEventListener('submit', async event => {
       event.preventDefault();
-      if (form.elements._honey.value) return;
+      if (form.elements.botcheck.checked) return;
       const submit = form.querySelector('[type=submit]');
       if (submit.disabled) return;
       const quick = form.hasAttribute('data-enquiry');
@@ -45,9 +45,7 @@ export function wireEnquiryForms(root = document, transport = sendEnquiry, Data 
         form.reset();
         if (quick) form.dispatchEvent(new Event('enquiry:sent'));
       } catch (error) {
-        status.textContent = error.message === 'activation_required'
-          ? 'The email connection needs attention. You can open an email draft below and send your enquiry directly to Erin.'
-          : 'We couldn’t confirm delivery. Your enquiry may still arrive, so please avoid submitting it repeatedly. You can open an email draft below to contact Erin directly.';
+        status.textContent = 'We couldn’t confirm delivery. Your enquiry may still arrive, so please avoid submitting it repeatedly. You can open an email draft below to contact Erin directly.';
         direct.href = enquiryMailto(form, error.reference, Data);
         direct.hidden = false;
         if (error.reference) status.textContent += ` Reference: ${error.reference}.`;

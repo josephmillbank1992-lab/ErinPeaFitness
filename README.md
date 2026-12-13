@@ -19,7 +19,7 @@ Run `npm ci`, then `npm run dev`. `npm run build` creates `dist/`.
 
 ## Enquiries
 
-Uses the existing Website Mill FormSubmit AJAX workflow, addressed to `Equilibrio.byerin@gmail.com`. JSON requests include the enquirer's address as Reply-To. Required fields, a honeypot, consent, a 45-second timeout, explicit service-response validation and retained input on errors are implemented. Activation responses show a direct-email fallback without clearing the message or claiming success.
+Uses Web3Forms browser-side JSON submissions with the public form key in `src/site.js`. **The delivery recipient must be confirmed in Web3Forms settings; an access key alone does not identify its recipient.** Both forms use the same key, visitor email as Reply-To, fixed routing fields, consent, a hidden bot checkbox, a 20-second timeout, strict boolean success validation and retained input on errors. A prefilled direct-email draft to Erin remains available after failure. Inbox delivery through the new service is not yet confirmed.
 
 **Recipient receipt confirmed by supplied evidence on 13 December 2026.** Erin's screenshot shows FormSubmit delivered test EQ-1212-A, submitted on 12 December 2026 at 13:39 UTC, from deployment `equilibrio-coaching-preview-9gfxlms1h-joseph-millbanks-projects.vercel.app`. The pending-delivery review notices have been removed; direct email remains available and strict response/error handling remains in place. This is evidence of that test reaching Erin, not a guarantee for every future submission or source URL. A separate terminal retest EQ-1213-A against the rolling branch alias timed out after 25 seconds on 13 December; no receipt is claimed for that retest. Browser test EQ-1213-B from the current rolling alias also hit the existing 15-second timeout and retained the message; no browser console error was logged. Current shared-link reliability remains unresolved despite confirmed earlier receipt.
 
@@ -97,3 +97,8 @@ Removed the old inline submission handler and rebuilt both forms around `src/enq
 Diagnostics found a direct FormSubmit request returned HTTP 500 after 36 seconds (EQ-1213-C). A separately tested Vercel server transport was rejected by FormSubmit with HTTP 403 in 109 ms (EQ-0C057AD4; test name EQ-1213-D). That rejected server transport was removed rather than left as the live route. This is still a provider reliability problem; the rebuild is not evidence of inbox delivery.
 
 If automatic delivery is not confirmed, the form retains all fields and shows **Email this enquiry directly**. This opens a prefilled draft in the visitor's email app for them to review and send; it does not claim to send mail automatically. The six enquiry regression tests cover the fixed recipient, source/reply details, activation errors, rejected/malformed/timeout responses, preserved content, email-draft fallback and duplicate clicks. `npm run test:enquiry` runs locally and in GitHub Actions.
+
+
+## Web3Forms replacement
+
+Joe supplied the new public form key. FormSubmit has been removed from active form actions, JavaScript and privacy copy. Recipient configuration and inbox receipt require confirmation before calling email delivery functional. Historical FormSubmit test receipts above do not establish Web3Forms delivery.
