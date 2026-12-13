@@ -1,0 +1,6 @@
+const stories = [
+ {name:'Kiran',slug:'kiran-story',title:'Kiran’s journey',duration:'32 seconds'},
+ {name:'Memuna',slug:'memuna-story',title:'Memuna’s experience',duration:'53 seconds'},
+];
+
+export const clientStories = `<section class="section client-stories" id="client-stories"><div class="section-heading"><div><span class="eyebrow">HEAR FROM THE COMMUNITY</span><h2>Coaching, in their words.</h2></div><p>Listen to Kiran and Memuna share their experiences. Press play to hear the original recordings.</p></div><div class="client-story-grid">${stories.map(story=>`<article class="client-story"><div class="coaching-film"><video controls playsinline preload="none" poster="/images/${story.slug}-poster.webp" width="480" height="480" aria-label="${story.title} — client review with audio"><source src="/videos/${story.slug}.mp4" type="video/mp4">Your browser does not support this video. Please try a current browser to play ${story.name}’s recording.</video><div class="story-heading"><h3>${story.title}</h3><span>${story.duration}</span></div><button class="sound-play" type="button" data-play-sound>Play ${story.name}’s story with sound</button><p class="sound-status" role="status" aria-live="polite"></p></div></article>`).join('')}</div><p class="story-note">Individual client experiences. Your journey and results will be your own.</p></section>`;
