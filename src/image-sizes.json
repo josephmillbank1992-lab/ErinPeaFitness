@@ -124,8 +124,8 @@
     1600
   ],
   "/images/erin-training.webp": [
-    1400,
-    933
+    1500,
+    1000
   ],
   "/images/community-woodland.webp": [
     1280,
@@ -165,6 +165,46 @@
   ],
   "/images/erin-about-journey.webp": [
     1012,
+    1800
+  ],
+  "/images/client-progress-15.webp": [
+    1059,
+    901
+  ],
+  "/images/client-progress-16.webp": [
+    917,
+    1029
+  ],
+  "/images/erin-pt-cable.webp": [
+    1027,
+    1429
+  ],
+  "/images/erin-pt-bench.webp": [
+    1025,
+    1445
+  ],
+  "/images/client-progress-17.webp": [
+    1176,
+    610
+  ],
+  "/images/erin-studio-back.webp": [
+    1201,
+    1800
+  ],
+  "/images/erin-studio-front.webp": [
+    1201,
+    1800
+  ],
+  "/images/erin-plate-portrait.webp": [
+    1201,
+    1800
+  ],
+  "/images/erin-outdoor.webp": [
+    1151,
+    1800
+  ],
+  "/images/erin-dumbbells.webp": [
+    830,
     1800
   ]
 }

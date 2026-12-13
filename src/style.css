@@ -98,3 +98,15 @@ h1,h2,h3{font-weight:700;letter-spacing:-.055em}p{color:#665548}.eyebrow{font-we
 .result-open .comparison-panel img,.lightbox-media .comparison-panel img{position:absolute;top:0;display:block;width:208%;max-width:none;height:100%;max-height:none;aspect-ratio:auto;object-fit:fill;border-radius:0;margin:0}
 .comparison-before img{right:0}.comparison-after img{left:0}
 .lightbox-media>img{width:100%;max-height:78vh;object-fit:contain;margin-top:15px}.lightbox-media>.comparison-swapped{max-width:calc(78vh * 624 / 472);margin:15px auto 0}
+
+/* Supplied PT photographs keep coach, client and equipment in frame. */
+.gallery-card img{height:auto;aspect-ratio:auto;object-fit:contain}.photo-track .gallery-card{width:clamp(240px,25vw,340px)}
+.gallery-card:has(img[src*="erin-dumbbells"]) {overflow:hidden}
+.gallery-card img[src*="erin-dumbbells"]{aspect-ratio:4/5;object-fit:cover;object-position:center;clip-path:inset(0);}
+.programme>img[src*="erin-pt"],.pt-portrait img{height:auto;max-height:580px;object-fit:contain}
+.service>img[src*="erin-pt"]{height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 68%}
+.enrich-with-photo{display:grid;grid-template-columns:1.2fr .65fr;gap:7vw;align-items:center}.enrich-portrait img{width:100%;height:auto;max-height:530px;object-fit:contain;border-radius:20px}
+@media(max-width:740px){.enrich-with-photo{grid-template-columns:1fr;gap:28px}.enrich-portrait{max-width:350px;justify-self:center}.programme>img[src*="erin-pt"],.pt-portrait img{max-height:none}.gallery-card img{height:auto;aspect-ratio:auto}}
+
+.letterbox-photo{position:relative;display:block;width:100%;aspect-ratio:944/1024;overflow:hidden;border-radius:16px}.gallery-card .letterbox-photo img{position:absolute;top:-50%;left:0;width:100%;max-width:none;height:200%;aspect-ratio:auto;object-fit:fill;border-radius:0;clip-path:none}
+.service>img[src*="erin-pt"]{object-position:center bottom}
