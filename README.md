@@ -19,7 +19,7 @@ Run `npm ci`, then `npm run dev`. `npm run build` creates `dist/`.
 
 ## Enquiries
 
-Uses the existing Website Mill FormSubmit AJAX workflow, addressed to `Equilibrio.byerin@gmail.com`. JSON requests include the enquirer's address as Reply-To. Required fields, a honeypot, consent, a 15-second timeout, explicit service-response validation and retained input on errors are implemented. Activation responses show a direct-email fallback without clearing the message or claiming success.
+Uses the existing Website Mill FormSubmit AJAX workflow, addressed to `Equilibrio.byerin@gmail.com`. JSON requests include the enquirer's address as Reply-To. Required fields, a honeypot, consent, a 45-second timeout, explicit service-response validation and retained input on errors are implemented. Activation responses show a direct-email fallback without clearing the message or claiming success.
 
 **Recipient receipt confirmed by supplied evidence on 13 December 2026.** Erin's screenshot shows FormSubmit delivered test EQ-1212-A, submitted on 12 December 2026 at 13:39 UTC, from deployment `equilibrio-coaching-preview-9gfxlms1h-joseph-millbanks-projects.vercel.app`. The pending-delivery review notices have been removed; direct email remains available and strict response/error handling remains in place. This is evidence of that test reaching Erin, not a guarantee for every future submission or source URL. A separate terminal retest EQ-1213-A against the rolling branch alias timed out after 25 seconds on 13 December; no receipt is claimed for that retest. Browser test EQ-1213-B from the current rolling alias also hit the existing 15-second timeout and retained the message; no browser console error was logged. Current shared-link reliability remains unresolved despite confirmed earlier receipt.
 
@@ -88,3 +88,12 @@ Home Client Progress and How It Starts now use the same chocolate background, ye
 Added the four supplied community photographs to a dedicated Home section, with a short community-walks feature on Coaching and a footer link. Images retain their full frames, open in the shared photo viewer, and have responsive WebP exports and dimensions. Community photos use their own captions in the viewer; client-comparison captions remain specific to client progress.
 
 Copy states that Erin organises community walks and invites visitors to ask about upcoming walks/how to join through direct email. No location, frequency, dates, price, eligibility or inclusion in a coaching package is asserted. The walk enquiry link opens the visitor's email app with the subject Community walks; it does not depend on the currently intermittent FormSubmit flow.
+
+
+## December 13 email reconnection
+
+Removed the old inline submission handler and rebuilt both forms around `src/enquiry.js`, using one recipient from `src/site.js`. FormSubmit's standard browser AJAX endpoint remains the transport, with an explicit source URL, a reference per attempt, fixed routing fields, strict success checks, double-click protection and no automatic retries. Slow-service messaging appears after eight seconds; the client allows up to 45 seconds for confirmation.
+
+Diagnostics found a direct FormSubmit request returned HTTP 500 after 36 seconds (EQ-1213-C). A separately tested Vercel server transport was rejected by FormSubmit with HTTP 403 in 109 ms (EQ-0C057AD4; test name EQ-1213-D). That rejected server transport was removed rather than left as the live route. This is still a provider reliability problem; the rebuild is not evidence of inbox delivery.
+
+If automatic delivery is not confirmed, the form retains all fields and shows **Email this enquiry directly**. This opens a prefilled draft in the visitor's email app for them to review and send; it does not claim to send mail automatically. The six enquiry regression tests cover the fixed recipient, source/reply details, activation errors, rejected/malformed/timeout responses, preserved content, email-draft fallback and duplicate clicks. `npm run test:enquiry` runs locally and in GitHub Actions.
