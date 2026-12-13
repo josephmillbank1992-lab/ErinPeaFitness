@@ -21,7 +21,7 @@ Run `npm ci`, then `npm run dev`. `npm run build` creates `dist/`.
 
 Uses the existing Website Mill FormSubmit AJAX workflow, addressed to `Equilibrio.byerin@gmail.com`. JSON requests include the enquirer's address as Reply-To. Required fields, a honeypot, consent, a 15-second timeout, explicit service-response validation and retained input on errors are implemented. Activation responses show a direct-email fallback without clearing the message or claiming success.
 
-**Delivery is not verified.** On 11 December 2026 a labelled JSON test EQ-1112-A returned HTTP 200 with `success: "false"` and a message confirming the form needs activation and an activation email has been sent. Erin must click Activate Form in `Equilibrio.byerin@gmail.com` (check spam), then confirm receipt of a fresh end-to-end test. Joe's connected Gmail cannot verify Erin's inbox. The site retains the review notice and direct email/Instagram alternatives. A successful API response alone is not proof of inbox delivery.
+**Recipient receipt confirmed by supplied evidence on 13 December 2026.** Erin's screenshot shows FormSubmit delivered test EQ-1212-A, submitted on 12 December 2026 at 13:39 UTC, from deployment `equilibrio-coaching-preview-9gfxlms1h-joseph-millbanks-projects.vercel.app`. The pending-delivery review notices have been removed; direct email remains available and strict response/error handling remains in place. This is evidence of that test reaching Erin, not a guarantee for every future submission or source URL. A separate terminal retest EQ-1213-A against the rolling branch alias timed out after 25 seconds on 13 December; no receipt is claimed for that retest.
 
 The consultation destination was found via Erin's Instagram Linktree and verified as the 30-minute Equilibrio client call: https://calendly.com/erinpalomba22/client-call. December 2026 showed no available dates during review. The site includes a call-request alternative.
 
@@ -38,7 +38,7 @@ The consultation destination was found via Erin's Instagram Linktree and verifie
 
 1. Confirm exact package names, inclusions, current pricing and whether hybrid is a separate package or a coaching goal.
 2. Supply plan-only product details, price, delivery method, purchase terms and checkout URL. No purchase button or placeholder payment is present.
-3. Verify inbox delivery and FormSubmit activation with Erin.
+3. Recipient receipt of EQ-1212-A is evidenced by Erin’s screenshot; recheck both public form entry points on the final launch domain.
 4. Confirm the consultation calendar's availability and client image/quote permissions.
 5. Approve privacy details, business identity, domain ownership and the final site.
 6. Follow `docs/launch-seo.md`, including the live-domain checks and Search Console verification. Enabling production builds alone does not approve a custom-domain release.
@@ -77,3 +77,8 @@ The earlier control could display Play while a section-wide hover flag still pre
 Client carousel card widths now follow each supplied comparison's aspect ratio at a common image height. Results-page images use natural proportions in columns. Removed padded image mats, borders and repetitive progress headlines; retained full-image buttons. Client comparisons are not cropped to fill a mismatched frame.
 
 Verified on deployed preview commit 19772ed: movement advances, Pause holds exact position, Resume advances while the control is still hovered, Next pauses and advances, mobile drag changes the scroll position and Resume restarts, reduced-motion switches to paused, image widths follow card widths without overflow, and the full-image viewer opens/closes. Desktop 1440×1000 and mobile 390×844 were checked. Browser error log was empty. Build and simulated production SEO checks passed.
+
+
+## December 13 screenshot feedback
+
+Home Client Progress and How It Starts now use the same chocolate background, yellow headings and cream body copy. The opening headline returns to the earlier lighter 500 weight and is yellow, while the bright header and supplied monogram remain. Erin's inbox screenshot confirms receipt of EQ-1212-A; outdated delivery-pending review notices were removed. Runtime form failures still preserve the enquiry and offer direct email.

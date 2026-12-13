@@ -52,3 +52,19 @@ h1,h2,h3{font-weight:700;letter-spacing:-.055em}p{color:#665548}.eyebrow{font-we
 .results-bottom{margin-top:26px}.photo-gallery{margin-top:46px}.carousel-top{align-items:center}
 @media(max-width:1050px){.results-grid{columns:2}}
 @media(max-width:740px){.photo-track .gallery-card{width:76vw;max-width:320px}.results-track .result-card{width:min(calc(300px * var(--result-ratio)),82vw);min-width:0;max-width:none}.carousel-rail{gap:14px}.results-grid{columns:1}.results-grid .result-card{margin-bottom:30px}.carousel-top{flex-direction:row;align-items:center;gap:15px}.carousel-top p{max-width:160px;font-size:.86rem}.carousel-controls{gap:5px}.carousel-controls button{min-width:40px;width:40px;height:40px;padding:6px}.carousel-controls .carousel-playback{min-width:82px;font-size:.72rem;padding:8px 12px}.result-caption{gap:8px}.result-caption>span,.result-text{font-size:.72rem}.home-results{padding-top:50px;padding-bottom:48px}}
+/* Erin's marked-up feedback: connected chocolate sections and the lighter hero. */
+.hero-copy h1{font-weight:500;color:var(--yellow);letter-spacing:-.055em}
+.home-results,.simple-start{background:var(--chocolate);color:var(--cream)}
+.home-results h2,.simple-start h2{color:var(--yellow)}
+.home-results .eyebrow,.simple-start .eyebrow{color:var(--yellow)}
+.home-results p,.simple-start p{color:#eadfce}
+.home-results .result-caption>span{color:#eadfce}
+.home-results .result-text{color:var(--cream)}
+.home-results .results-bottom .text-link{color:var(--yellow)}
+.home-results .carousel-controls button{color:var(--cream);border-color:#9b7e61}
+.home-results .carousel-controls button:not(:disabled):hover{background:#674631}
+.home-results .carousel-controls .carousel-playback{background:var(--yellow)!important;color:var(--chocolate);border-color:var(--yellow)}
+.home-results .carousel-controls .carousel-playback:hover{background:#f1fb85!important}
+.home-results .carousel-controls .carousel-playback[aria-pressed=true]{background:var(--cream)!important;color:var(--chocolate);border-color:var(--cream)}
+.simple-start .coaching-film video{border-color:#8c6b50}
+.simple-start .coaching-film>p{color:#d9c7af}
