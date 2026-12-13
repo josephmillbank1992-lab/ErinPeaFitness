@@ -102,3 +102,5 @@ If automatic delivery is not confirmed, the form retains all fields and shows **
 ## Web3Forms replacement
 
 Joe supplied the new public form key. FormSubmit has been removed from active form actions, JavaScript and privacy copy. Recipient configuration and inbox receipt require confirmation before calling email delivery functional. Historical FormSubmit test receipts above do not establish Web3Forms delivery.
+
+Live preview test EQ-W3-A was accepted by Web3Forms and its email was found in Joe's connected Gmail inbox (subject reference EQ-16A5B081). This confirms the current form routes to josephmillbank1992@gmail.com, not yet Erin. Joe must change/verify the form recipient in Web3Forms before an Erin delivery retest. The site cannot override the recipient bound to a Web3Forms key.
