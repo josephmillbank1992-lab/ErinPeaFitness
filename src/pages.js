@@ -1,6 +1,7 @@
 import { homeV2, resultsV2 } from './redesign.js';
 import { communityCoaching } from './community.js';
-const email='Equilibrio.byerin@gmail.com';
+import { site } from './site.js';
+const email=site.email;
 const instagram='https://www.instagram.com/erinpea_fitness/';
 const img=(name,alt,cls='')=>`<img class="${cls}" src="/images/${name}.webp" alt="${alt}" loading="lazy">`;
 const button=(text,href,cls='')=>`<a class="button ${cls}" href="${href}">${text}</a>`;

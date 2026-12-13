@@ -9,7 +9,8 @@
     "preview": "vite preview --host 0.0.0.0",
     "check:seo": "node scripts/check-seo.mjs",
     "test:seo": "node scripts/test-seo.mjs",
-    "audit:live": "node scripts/audit-live-seo.mjs"
+    "audit:live": "node scripts/audit-live-seo.mjs",
+    "test:enquiry": "node --test scripts/test-enquiry.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.3.1",
