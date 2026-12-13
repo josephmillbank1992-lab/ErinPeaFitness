@@ -130,5 +130,37 @@
   "/images/erin-training.webp": [
     1400,
     933
+  ],
+  "/images/community-woodland.webp": [
+    1280,
+    1209
+  ],
+  "/images/community-together.webp": [
+    1280,
+    1108
+  ],
+  "/images/community-lakeside.webp": [
+    1280,
+    939
+  ],
+  "/images/community-coffee.webp": [
+    1280,
+    889
+  ],
+  "/images/community-coffee-640.webp": [
+    640,
+    445
+  ],
+  "/images/community-lakeside-640.webp": [
+    640,
+    470
+  ],
+  "/images/community-together-640.webp": [
+    640,
+    554
+  ],
+  "/images/community-woodland-640.webp": [
+    640,
+    605
   ]
 }

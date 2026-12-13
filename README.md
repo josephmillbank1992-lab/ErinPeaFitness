@@ -82,3 +82,9 @@ Verified on deployed preview commit 19772ed: movement advances, Pause holds exac
 ## December 13 screenshot feedback
 
 Home Client Progress and How It Starts now use the same chocolate background, yellow headings and cream body copy. The opening headline returns to the earlier lighter 500 weight and is yellow, while the bright header and supplied monogram remain. Erin's inbox screenshot confirms receipt of EQ-1212-A; outdated delivery-pending review notices were removed. Runtime form failures still preserve the enquiry and offer direct email.
+
+## Community walks — December 13
+
+Added the four supplied community photographs to a dedicated Home section, with a short community-walks feature on Coaching and a footer link. Images retain their full frames, open in the shared photo viewer, and have responsive WebP exports and dimensions. Community photos use their own captions in the viewer; client-comparison captions remain specific to client progress.
+
+Copy states that Erin organises community walks and invites visitors to ask about upcoming walks/how to join through direct email. No location, frequency, dates, price, eligibility or inclusion in a coaching package is asserted. The walk enquiry link opens the visitor's email app with the subject Community walks; it does not depend on the currently intermittent FormSubmit flow.
