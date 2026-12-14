@@ -119,3 +119,24 @@ h1,h2,h3{font-weight:700;letter-spacing:-.055em}p{color:#665548}.eyebrow{font-we
 /* Keep one client's questionnaire together, with detail on demand. */
 .review-detail{padding:34px;border-radius:20px;background:var(--chocolate);color:var(--cream);margin:28px 0}.review-detail .eyebrow{color:var(--yellow);font-size:.7rem;margin-bottom:18px}.feedback .review-detail blockquote{padding:0;background:transparent}.feedback .review-detail blockquote p{color:var(--cream);font-size:1.22rem;line-height:1.65;margin-bottom:0}.review-detail details{margin-top:24px;border-top:1px solid #9b7e6155;padding-top:20px}.review-detail summary{cursor:pointer;color:var(--yellow);font-size:.88rem;font-weight:650}.review-answers{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:26px}.review-answers h3{font-size:1.05rem;letter-spacing:-.02em;color:var(--yellow);margin-bottom:13px}.feedback .review-answers blockquote p{font-size:.98rem}.feedback-grid{grid-template-columns:repeat(2,1fr)}
 @media(max-width:740px){.review-detail{padding:25px}.feedback .review-detail blockquote p{font-size:1.07rem}.review-answers,.feedback-grid{grid-template-columns:1fr;gap:22px}.feedback .review-answers blockquote p{font-size:.95rem}}
+
+/* Consistent gallery frames and face-first neutral portraits for online offers. */
+.photo-track .gallery-card img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:center 15%}
+.photo-track .gallery-card img[src*="erin-coaching"]{object-position:center 35%}
+.photo-track .gallery-card figcaption{min-height:98px}
+.services .service>img,.services .service:nth-child(2)>img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center top}
+.services .service>img[src*="erin-coaching"]{object-position:center 25%}
+.services .service>img[src*="erin-hybrid"]{object-position:center 60%}
+.results-intro .online-portrait img{display:block;width:100%;height:auto;max-height:580px;aspect-ratio:3/4;object-fit:cover;object-position:center top}
+.coaching-intro-photo img{display:block;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:center top}
+.programme>img[src*="erin-coaching"]{object-position:center 25%}
+.split-offers article>img[src*="erin-window-curl"]{object-position:center 20%}
+/* All written feedback shares one panel; quotes remain distinct client voices. */
+.feedback-panel{background:var(--chocolate);color:var(--cream);border-radius:24px;padding:38px;margin-top:28px}
+.feedback-panel .review-detail{padding:0;margin:0;background:transparent;border-radius:0}
+.feedback .feedback-panel blockquote{padding:0;background:transparent;border-radius:0}
+.feedback .feedback-panel blockquote p{color:var(--cream)}
+.feedback-panel .feedback-grid{margin-top:32px;gap:0 36px}
+.feedback-panel .feedback-grid blockquote{border-top:1px solid #b79a7855;padding:26px 0;margin:0}
+.feedback-panel .feedback-grid blockquote p{margin:0;font-size:1.05rem;line-height:1.7}
+@media(max-width:740px){.feedback-panel{padding:26px}.feedback-panel .feedback-grid{gap:0}.feedback-panel .feedback-grid blockquote{padding:23px 0}.feedback-panel .feedback-grid blockquote:last-child{padding-bottom:0}.results-intro .online-portrait{max-width:440px}.results-intro .online-portrait img{max-height:none}.photo-track .gallery-card figcaption{min-height:104px}}
