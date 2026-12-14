@@ -31,7 +31,7 @@ const missing = await request('/seo-check-page-that-does-not-exist/'); assert.eq
 const http = await fetch(site.origin.replace('https:', 'http:') + '/', { redirect: 'manual', signal: AbortSignal.timeout(20000) });
 assert.ok([301, 308].includes(http.status), 'HTTP must permanently redirect to HTTPS');
 assert.equal(new URL(http.headers.get('location'), site.origin).href, site.origin + '/');
-const www = await fetch(site.origin.replace('https://', 'https://www.') + '/', { redirect: 'manual', signal: AbortSignal.timeout(20000) });
-assert.ok([301, 308].includes(www.status), 'www must permanently redirect to the approved canonical domain');
-assert.equal(new URL(www.headers.get('location'), site.origin).href, site.origin + '/');
+const apex = await fetch(site.origin.replace('https://www.', 'https://') + '/', { redirect: 'manual', signal: AbortSignal.timeout(20000) });
+assert.ok([301, 308].includes(apex.status), 'The apex must permanently redirect to the approved www domain');
+assert.equal(new URL(apex.headers.get('location'), site.origin).href, site.origin + '/');
 console.log('Live SEO checks passed. Next: verify Search Console ownership, submit sitemap and run URL Inspection live tests. This does not prove Google has indexed the site.');

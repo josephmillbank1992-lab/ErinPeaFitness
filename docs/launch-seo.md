@@ -21,7 +21,7 @@ The earlier Bold Beauty chats, “SEO Fixes Deployed” and “Fix Google indexi
 
 ## Production release sequence
 
-The user selected `https://equilibriocoaching-byerin.co.uk` as the intended address. Ownership is not yet confirmed. No custom domain was connected during this SEO work.
+The user selected `https://www.equilibriocoachingbyerin.co.uk` as the intended address. Erin confirmed purchase. The branded www host is the canonical Vercel domain; GoDaddy DNS must be pointed and verified.
 
 ## Deployed preview verification
 
@@ -38,8 +38,8 @@ These are preview and local production-fixture results. They do not substitute f
 
 1. Verify Erin controls the domain/registrar. Inspect existing DNS and email records before editing; preserve mail/MX/TXT records. Confirm whether an old website needs URL redirects.
 2. Obtain final site/domain release approval and Erin's confirmation of image/quote permissions and privacy details. Complete the enquiry email activation and delivery test.
-3. Add the root domain and `www` in Vercel. Use the root HTTPS address as canonical and permanently redirect `www`. Confirm DNS, TLS and that Deployment Protection does not block the public custom domain. Keep previews protected.
-4. Set `PUBLIC_SITE_URL=https://equilibriocoaching-byerin.co.uk` and `SITE_INDEXABLE=true` **only for Vercel Production**. Set that flag only once steps 1–3 are complete. Production builds fail clearly without the flag or with a different Vercel production domain; they never silently ship preview noindex HTML. Production builds were enabled at the project level by Joe's earlier request; this build check controls release readiness.
+3. Add the root domain and `www` in Vercel. Use the `www` HTTPS address as canonical and permanently redirect the apex. Confirm DNS, TLS and that Deployment Protection does not block the public custom domain. Keep previews protected.
+4. Set `PUBLIC_SITE_URL=https://www.equilibriocoachingbyerin.co.uk` and `SITE_INDEXABLE=true` **only for Vercel Production**. Set that flag only once steps 1–3 are complete. Production builds fail clearly without the flag or with a different Vercel production domain; they never silently ship preview noindex HTML. Production builds were enabled at the project level by Joe's earlier request; this build check controls release readiness.
 5. Run the required checks, release the reviewed commit through the production branch and retain the previous working deployment for rollback. Main has not been merged by this SEO task.
 6. Run `npm run audit:live` against the actual custom domain. It must report public 200 responses with complete HTML, matching canonical URLs, no noindex response header/meta, a working sitemap/robots/social image, proper HTTP/www redirects and a genuine 404 for a made-up route. Also check the Coaching and Results pages directly on mobile and desktop.
 7. Verify domain ownership in Google Search Console, submit `/sitemap.xml`, run **Test live URL** for all three pages and request indexing. Record those outcomes. Do not treat the request or a local test as proof of indexing.

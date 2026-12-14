@@ -2,7 +2,7 @@ export const site = {
   // Public form identifier; delivery recipient is controlled in Web3Forms.
   enquiryKey: '4da6c062-724b-45ce-818a-68ae82fecb70',
   name: 'Equilibrio Coaching by Erin',
-  origin: 'https://equilibriocoaching-byerin.co.uk',
+  origin: 'https://www.equilibriocoachingbyerin.co.uk',
   email: 'Equilibrio.byerin@gmail.com',
   instagram: 'https://www.instagram.com/erinpea_fitness/',
   image: '/images/equilibrio-social.jpg',

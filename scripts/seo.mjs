@@ -15,7 +15,7 @@ export function seoConfig(env = process.env) {
   if (production && env.SITE_INDEXABLE !== 'true') {
     throw new Error('SEO launch blocked: verify domain ownership/DNS and launch approval, then set SITE_INDEXABLE=true in Vercel Production. A production build must not retain preview noindex settings.');
   }
-  if (production && env.VERCEL_PROJECT_PRODUCTION_URL && env.VERCEL_PROJECT_PRODUCTION_URL !== parsed.hostname) {
+  if (production && env.VERCEL_PROJECT_PRODUCTION_URL && ![parsed.hostname, parsed.hostname.replace(/^www\./, '')].includes(env.VERCEL_PROJECT_PRODUCTION_URL)) {
     throw new Error('SEO launch blocked: the Vercel production domain does not match PUBLIC_SITE_URL. Confirm the live domain before enabling indexing.');
   }
   return { origin, indexable: production };
