@@ -65,7 +65,13 @@ export async function checkSeo(directory, indexable) {
   const notFound = await readFile(resolve(directory, '404.html'), 'utf8');
   assert.ok(notFound.includes('noindex,follow'));
   const vercel = JSON.parse(await readFile('vercel.json', 'utf8'));
-  assert.ok(!vercel.headers.some(rule => rule.headers.some(header => header.key.toLowerCase() === 'x-robots-tag')), 'Never apply a permanent preview header to production');
+  const robotsHeaders = vercel.headers.filter(rule => rule.headers.some(header => header.key.toLowerCase() === 'x-robots-tag'));
+  assert.equal(robotsHeaders.length, 1, 'Exactly one preview header rule is required');
+  assert.equal(robotsHeaders[0].source, '/(.*)');
+  assert.deepEqual(robotsHeaders[0].missing, [
+    { type: 'host', value: new URL(site.origin).hostname.split('.').join('\\.') },
+  ], 'The approved branded host must be exempt from the preview noindex header');
+  assert.ok(robotsHeaders[0].headers.some(header => header.key.toLowerCase() === 'x-robots-tag' && header.value.includes('noindex')));
   console.log(`SEO checks passed: ${indexable ? 'production' : 'preview'}; three complete HTML pages, metadata, schema, links, assets, robots and sitemap.`);
 }
 
