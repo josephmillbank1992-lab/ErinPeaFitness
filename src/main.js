@@ -1,0 +1,23 @@
+import { inject } from '@vercel/analytics';
+import '@fontsource-variable/dm-sans/wght.css';
+import '@fontsource-variable/manrope/wght.css';
+import '@fontsource-variable/fredoka/wght.css';
+import './style.css';
+import { renderPage } from './pages.js';
+import { wireRedesign } from './redesign.js';
+import { wireEnquiryForms } from './enquiry.js';
+if(__SITE_INDEXABLE__ && import.meta.env.VITE_ANALYTICS_ENABLED === 'true') inject({mode:'production'});
+const path=location.pathname.replace(/\/$/,'');
+// Built pages already contain their content. Development renders the same templates.
+if (!document.querySelector('#main')) document.querySelector('#app').innerHTML=renderPage(location.pathname);
+const toggle=document.querySelector('.menu-toggle'),nav=document.querySelector('#navigation');
+toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));nav.classList.toggle('open',open);toggle.textContent=open?'Close':'Menu';});
+nav.querySelectorAll('a').forEach(a=>{if(a.pathname.replace(/\/$/,'')===path)a.setAttribute('aria-current','page');});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){toggle.setAttribute('aria-expanded','false');nav.classList.remove('open');toggle.textContent='Menu';}});
+const privacy=document.querySelector('#privacy');
+document.querySelectorAll('.privacy-open').forEach(b=>b.addEventListener('click',()=>privacy.showModal()));
+document.querySelector('.privacy-close').addEventListener('click',()=>privacy.close());
+document.querySelectorAll('[data-interest]').forEach(a=>a.addEventListener('click',()=>{document.querySelector('[name=interest]').value=a.dataset.interest;}));
+wireEnquiryForms();
+wireRedesign();
+if(location.hash)requestAnimationFrame(()=>{try{document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();}catch{/* Ignore a malformed fragment. */}});
