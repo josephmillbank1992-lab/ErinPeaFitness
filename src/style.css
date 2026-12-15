@@ -140,3 +140,6 @@ h1,h2,h3{font-weight:700;letter-spacing:-.055em}p{color:#665548}.eyebrow{font-we
 .feedback-panel .feedback-grid blockquote{border-top:1px solid #b79a7855;padding:26px 0;margin:0}
 .feedback-panel .feedback-grid blockquote p{margin:0;font-size:1.05rem;line-height:1.7}
 @media(max-width:740px){.feedback-panel{padding:26px}.feedback-panel .feedback-grid{gap:0}.feedback-panel .feedback-grid blockquote{padding:23px 0}.feedback-panel .feedback-grid blockquote:last-child{padding-bottom:0}.results-intro .online-portrait{max-width:440px}.results-intro .online-portrait img{max-height:none}.photo-track .gallery-card figcaption{min-height:104px}}
+
+/* Keep the Gauntlet subject centred inside the Coaching offer frame. */
+.split-offers #hybrid>img{display:block;object-fit:cover;object-position:50% 60%}
